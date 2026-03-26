@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti-Gravity Math Solver</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.0/math.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/nerdamer.core.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+    <button id="trigger-sign-in" class="orange-btn fixed-corner-btn">🚀 SECURE SIGN IN</button>
+
+    <!-- Math Challenge Screen (Captcha) -->
+    <div id="math-challenge-screen" class="screen">
+        <div class="glass-panel challenge-panel floating">
+            <h1 class="glow-text">SECURITY CHALLENGE</h1>
+            <p class="orange-text">SOLVE TO PROVE YOU ARE NOT A BOT:</p>
+            <div id="question-text" class="orange-text large-text">...</div>
+            <input type="number" id="challenge-answer" placeholder="Your Answer" required>
+            <button id="verify-challenge-btn" class="orange-btn">VERIFY HUMANITY</button>
+        </div>
+    </div>
+
+    <div id="auth-screen" class="screen">
+        <div class="glass-panel auth-panel">
+            <h1 class="glow-text">SECURE LOGIN</h1>
+            <input type="email" id="email" placeholder="Email Address" required>
+            <div class="password-wrapper">
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="button" id="toggle-password" class="toggle-btn">👁️</button>
+            </div>
+            <button id="login-btn" class="orange-btn">ENTER SYSTEM</button>
+        </div>
+    </div>
+
+    <div id="app-screen" class="screen">
+        <header>
+            <h1 class="glow-text">ANTI-GRAVITY MATH SOLVER</h1>
+        </header>
+
+        <main>
+            <div class="glass-panel input-panel floating">
+                <h2 class="orange-text">INPUT PROBLEM</h2>
+                <textarea id="math-input"
+                    placeholder="e.g. x^2 - 4 = 0 | solve(x^2 - 9, x) | diff(x^2) | 5 * 25"></textarea>
+                <div class="controls">
+                    <button id="solve-btn" class="orange-btn pulse">SOLVE PROBLEM</button>
+                    <button id="clear-btn" class="orange-btn outline">CLEAR</button>
+                </div>
+            </div>
+
+            <div id="solution-container" class="glass-panel result-panel floating delay-1 hidden">
+                <h2 class="orange-text">SOLUTION</h2>
+                <div id="solution-display" class="orange-text large-text"></div>
+            </div>
+
+            <div id="celebration-zone" class="hidden">
+                <!-- Canvas for confetti automatically handled by canvas-confetti -->
+            </div>
+        </main>
+
+        <footer>
+            <div class="status-bar orange-text">SYSTEM STATUS: READY</div>
+        </footer>
+    </div>
+
+    <!-- Custom Modal -->
+    <div id="custom-modal" class="modal-overlay hidden">
+        <div class="glass-panel modal-panel floating">
+            <h2 id="modal-title" class="glow-text">SYSTEM NOTICE</h2>
+            <p id="modal-message" class="orange-text"></p>
+            <button id="modal-close" class="orange-btn">CONFIRM</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
